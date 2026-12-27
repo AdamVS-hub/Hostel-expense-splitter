@@ -12,7 +12,7 @@ Each checkbox is one approval step. Follow `AGENTS.md` and mark a step complete 
 
 - [x] **1. Protect environment files.** Ignore `node_modules/`, `dist/`, `.env` and `.env.*` in the root `.gitignore`, with `!.env.example` last. Check hypothetical paths at the root and in both app folders without reading or creating environment files.
 - [x] **2. Start the server.** Create the Express app in `server/`. Verify that `GET /api/health` returns HTTP 200 and a simple status.
-- [ ] **3. Connect MongoDB.** Set up Mongoose and a placeholder-only `server/.env.example`. Test a successful connection and a failed connection without exposing credentials.
+- [x] **3. Connect MongoDB.** Set up Mongoose and a placeholder-only `server/.env.example`. Test a successful connection and a failed connection without exposing credentials.
 - [ ] **4. Start the client.** Set up Vite, React Router and Tailwind in `client/`. Verify that a phone-sized page can display the server health result and handle an unavailable server.
 
 ## Accounts and groups
