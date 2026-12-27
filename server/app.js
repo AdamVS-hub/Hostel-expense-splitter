@@ -1,6 +1,7 @@
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import authRoutes from './routes/authRoutes.js';
+import groupRoutes from './routes/groupRoutes.js';
 
 const app = express();
 
@@ -10,6 +11,7 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api', cookieParser());
 app.use('/api/auth', express.json({ limit: '10kb' }), authRoutes);
+app.use('/api/groups', express.json({ limit: '10kb' }), groupRoutes);
 
 // Never send or log raw errors that might contain credentials.
 app.use((err, req, res, next) => {

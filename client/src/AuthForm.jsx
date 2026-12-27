@@ -50,7 +50,7 @@ export default function AuthForm({ registering = false }) {
           state: { email: data.email, notice: 'Account created. Sign in to continue.' },
         });
       } else {
-        await navigate('/account', { replace: true });
+        await navigate('/groups', { replace: true });
       }
     } catch {
       setError('Couldn’t reach the server. Check your connection and try again.');

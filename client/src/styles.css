@@ -58,28 +58,33 @@ body {
   .courtyard { mask-image: linear-gradient(to right, transparent, black 20%); }
 }
 
-.account h1 {
+:is(.account, .workspace) h1 {
   @apply text-[2rem] font-bold leading-tight tracking-[-.045em] sm:text-[2.5rem];
 }
-.account .subtitle {
+@media (width < 40rem) {
+  .workspace .brand { @apply gap-2 text-base leading-tight; }
+  .workspace .brand svg { @apply h-8 w-7 shrink-0; }
+  .workspace .groups-title { @apply text-[1.75rem]; }
+}
+:is(.account, .workspace) .subtitle {
   @apply mt-2 mb-8 text-[#556965];
 }
-.account label {
+:is(.account, .workspace) label {
   @apply mb-2 block text-sm font-semibold;
 }
-.account .field {
+:is(.account, .workspace) .field {
   @apply flex min-h-13 items-center gap-3 rounded-xl border border-[#cdd9d3] bg-white pl-4 text-[#637972] transition focus-within:border-[#14715c] focus-within:ring-3 focus-within:ring-[#d9ede2];
 }
-.account input {
+:is(.account, .workspace) input {
   @apply w-full min-w-0 flex-1 py-3 pr-2 text-base text-[#153932] outline-none placeholder:text-[#788782];
 }
-.account .primary {
+:is(.account, .workspace) .primary {
   @apply mt-2 flex min-h-13 w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-[#125749] px-4 font-semibold text-white transition hover:bg-[#0b443a] disabled:cursor-wait disabled:opacity-65;
 }
-.account :is(button, a):focus-visible {
+:is(.account, .workspace) :is(button, a):focus-visible {
   @apply outline-2 outline-offset-3 outline-[#14715c];
 }
-.account [role="alert"]:is(p), .account .notice {
+:is(.account, .workspace) [role="alert"]:is(p), .account .notice {
   @apply mb-5 rounded-xl bg-[#ffede4] p-3 text-sm text-[#953121];
 }
 .account .notice {
