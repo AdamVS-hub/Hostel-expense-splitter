@@ -49,22 +49,23 @@ function readSession(req) {
   if (!Number.isInteger(claims?.exp) || !validId(claims.sub) || !validId(claims.jti)) {
     return null;
   }
-  return { _id: claims.jti, userId: claims.sub };
+  return { filter: { _id: claims.jti, userId: claims.sub }, expiresAt: claims.exp };
 }
 
 export async function requireAuth(req, res, next) {
   const session = readSession(req);
   // MongoDB can take time to clean up expired records. Check expiry here too.
-  if (!session || !await Session.exists({ ...session, expiresAt: { $gt: new Date() } })) {
+  if (!session || !await Session.exists({ ...session.filter, expiresAt: { $gt: new Date() } })) {
     return res.status(401).json({ error: 'Please sign in.' });
   }
-  req.userId = session.userId;
+  req.userId = session.filter.userId;
+  req.sessionExpiresAt = session.expiresAt;
   next();
 }
 
 export async function endSession(req, res) {
   const session = readSession(req);
-  if (session) await Session.deleteOne(session);
+  if (session) await Session.deleteOne(session.filter);
   res.clearCookie(cookieName, cookieOptions);
   res.sendStatus(204);
 }

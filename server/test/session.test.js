@@ -91,6 +91,8 @@ test('sign-in sessions through the HTTP API', async (t) => {
     const profile = await me(cookie);
     assert.equal(profile.status, 200);
     assert.equal(profile.headers.get('cache-control'), 'no-store');
+    const secondsLeft = Number(profile.headers.get('x-session-expires-in'));
+    assert.ok(secondsLeft > 0 && secondsLeft <= 3600);
     const body = await profile.json();
     assert.deepEqual(Object.keys(body).sort(), ['email', 'id', 'name']);
     assert.deepEqual(body, publicUser);

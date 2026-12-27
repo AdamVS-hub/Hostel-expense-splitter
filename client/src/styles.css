@@ -4,3 +4,84 @@ body {
   background: radial-gradient(ellipse at top, #e1f5e8, transparent 65%), #f6f7f1;
   color: #153932;
 }
+
+.account {
+  @apply flex min-h-dvh flex-col bg-[#fafbf7] md:flex-row;
+}
+
+.scene {
+  @apply relative isolate flex shrink-0 flex-col overflow-hidden bg-[#103f38] text-white;
+  padding: 1.35rem 1.5rem 0;
+  height: 158px;
+}
+
+.tagline {
+  display: none;
+}
+
+.courtyard {
+  position: absolute;
+  width: min(66vw, 300px);
+  right: 0;
+  bottom: -22%;
+}
+
+@media (min-width: 768px) {
+  .scene {
+    height: auto;
+    width: 47%;
+    padding: clamp(2rem, 4.5vw, 5rem) 0 0;
+  }
+  .scene > :not(img) {
+    padding-inline: clamp(2rem, 5vw, 6rem);
+  }
+  .tagline {
+    display: block;
+    margin-block: auto;
+    padding-block: clamp(2rem, 7vh, 6rem) 0;
+    font-size: clamp(2.65rem, 5vw, 5.7rem);
+    font-weight: 700;
+    line-height: 1.07;
+    letter-spacing: -0.06em;
+  }
+  .courtyard {
+    position: static;
+    margin: auto auto 0;
+    width: min(100%, 78vh);
+  }
+}
+
+@media (max-width: 767px) {
+  .account > div { align-items: flex-start; }
+  .scene { justify-content: center; padding-top: 0; }
+  .scene > div { align-items: flex-start; flex-direction: column; max-width: 116px; line-height: 1.15; }
+  .courtyard { mask-image: linear-gradient(to right, transparent, black 20%); }
+}
+
+.account h1 {
+  @apply text-[2rem] font-bold leading-tight tracking-[-.045em] sm:text-[2.5rem];
+}
+.account .subtitle {
+  @apply mt-2 mb-8 text-[#556965];
+}
+.account label {
+  @apply mb-2 block text-sm font-semibold;
+}
+.account .field {
+  @apply flex min-h-13 items-center gap-3 rounded-xl border border-[#cdd9d3] bg-white pl-4 text-[#637972] transition focus-within:border-[#14715c] focus-within:ring-3 focus-within:ring-[#d9ede2];
+}
+.account input {
+  @apply w-full min-w-0 flex-1 py-3 pr-2 text-base text-[#153932] outline-none placeholder:text-[#788782];
+}
+.account .primary {
+  @apply mt-2 flex min-h-13 w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-[#125749] px-4 font-semibold text-white transition hover:bg-[#0b443a] disabled:cursor-wait disabled:opacity-65;
+}
+.account :is(button, a):focus-visible {
+  @apply outline-2 outline-offset-3 outline-[#14715c];
+}
+.account [role="alert"]:is(p), .account .notice {
+  @apply mb-5 rounded-xl bg-[#ffede4] p-3 text-sm text-[#953121];
+}
+.account .notice {
+  @apply bg-[#e2f2e8] text-[#125749];
+}

@@ -59,5 +59,9 @@ export async function login(req, res) {
 export async function currentUser(req, res) {
   const user = await User.findById(req.userId);
   if (!user) return res.status(401).json({ error: 'Please sign in.' });
+  // Let the browser schedule a fresh check without reading the HTTP-only cookie.
+  const secondsLeft = req.sessionExpiresAt - Math.floor(Date.now() / 1000);
+  if (secondsLeft <= 0) return res.status(401).json({ error: 'Please sign in.' });
+  res.set('X-Session-Expires-In', String(secondsLeft));
   res.json(publicUser(user));
 }
