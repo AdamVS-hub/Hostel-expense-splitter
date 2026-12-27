@@ -1,21 +1,18 @@
-import express from 'express';
+import app from './app.js';
 import { connectDB } from './config/db.js';
+import User from './models/User.js';
 
-const app = express();
 const port = process.env.PORT || 3000;
-
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok' });
-});
 
 try {
   await connectDB();
+  await User.init();
   console.log('Connected to MongoDB');
   app.listen(port, () => {
     console.log(`Server listening on port ${port}`);
   });
-} catch (error) {
-  console.error(error.message);
-  process.exitCode = 1;
+} catch {
+  console.error('Server startup failed. Check MONGODB_URI, database access and user indexes.');
+  process.exit(1);
 }
 
