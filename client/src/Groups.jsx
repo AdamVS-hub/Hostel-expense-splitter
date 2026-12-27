@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, replace, useLoaderData, useNavigate, useOutletContext } from 'react-router-dom';
 import { BackToGroups } from './Account.jsx';
+import { InviteRoommates, JoinByLink } from './Invites.jsx';
 import courtyard from './courtyard.svg';
 
 export async function loadGroups({ params, request }) {
@@ -15,14 +16,31 @@ export async function loadGroups({ params, request }) {
   return res.json();
 }
 
-function NewGroupLink() {
+function GroupActions() {
+  const [joining, setJoining] = useState(false);
   return (
-    <Link to="/groups/new" className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-[#125749] px-3 text-sm font-semibold text-white hover:bg-[#0b443a] sm:min-h-12 sm:gap-2 sm:px-4 sm:text-base">
-      <svg aria-hidden="true" className="size-4 sm:size-5" viewBox="0 0 20 20">
-        <path d="M10 3v14M3 10h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      </svg>
-      Create group
-    </Link>
+    <>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-4 sm:mb-7">
+        <h1 className="groups-title">My groups</h1>
+        <div className="grid w-full grid-cols-2 gap-2 text-sm font-semibold sm:w-auto sm:gap-3 sm:text-base">
+          <button type="button" aria-expanded={joining} aria-controls="join-by-link"
+            onClick={() => setJoining(!joining)}
+            className="flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#125749] bg-white px-2 text-[#125749] hover:bg-[#e8f3ed] aria-expanded:bg-[#e8f3ed] sm:min-h-12 sm:px-4">
+            <svg aria-hidden="true" className="size-4 sm:size-5" viewBox="0 0 24 24" fill="none">
+              <path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+            Join group
+          </button>
+          <Link to="/groups/new" className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#125749] px-2 text-white hover:bg-[#0b443a] sm:min-h-12 sm:px-4">
+            <svg aria-hidden="true" className="size-4 sm:size-5" viewBox="0 0 20 20">
+              <path d="M10 3v14M3 10h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+            Create group
+          </Link>
+        </div>
+      </div>
+      <div id="join-by-link">{joining && <JoinByLink />}</div>
+    </>
   );
 }
 
@@ -34,16 +52,12 @@ export function MyGroups() {
   const groups = useLoaderData();
   return (
     <>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 sm:mb-7 sm:gap-4">
-        <h1 className="groups-title">My groups</h1>
-        {groups.length > 0 && <NewGroupLink />}
-      </div>
+      <GroupActions />
       {groups.length === 0 ? (
         <section className="grid overflow-hidden rounded-3xl border border-[#d9e4dd] bg-white shadow-sm md:grid-cols-2">
           <div className="flex flex-col items-start justify-center p-5 sm:p-12">
-            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">Create your first group</h2>
-            <p className="mt-2 mb-5 text-[#556965]">Choose a name your roommates will recognise, like Room 302.</p>
-            <NewGroupLink />
+            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">No groups yet</h2>
+            <p className="mt-2 text-[#556965]">Join a group with an invitation link or create one for your roommates.</p>
           </div>
           <img className="h-full max-h-72 w-full object-cover object-bottom md:max-h-none" src={courtyard} alt="" />
         </section>
@@ -142,6 +156,7 @@ export function GroupDetails() {
       <BackToGroups />
       <h1 className="wrap-anywhere">{group.name}</h1>
       <p className="subtitle">Private group · <MemberCount count={group.memberCount} /></p>
+      {group.role === 'admin' && <InviteRoommates key={group.id} groupId={group.id} />}
       <h2 className="mb-3 text-lg font-bold">Members</h2>
       <ul className="divide-y divide-[#dae5de] rounded-2xl border border-[#dae5de] bg-white">
         {group.members.map(member => (

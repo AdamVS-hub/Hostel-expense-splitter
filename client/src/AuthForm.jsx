@@ -20,7 +20,8 @@ function Icon({ name }) {
 
 export default function AuthForm({ registering = false }) {
   const navigate = useNavigate();
-  const { state } = useLocation();
+  const { state, hash } = useLocation();
+  const invite = hash.startsWith('#invite=') ? hash : '';
   const [visible, setVisible] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
@@ -45,12 +46,12 @@ export default function AuthForm({ registering = false }) {
         return;
       }
       if (registering) {
-        navigate('/login', {
+        navigate('/login' + invite, {
           replace: true,
           state: { email: data.email, notice: 'Account created. Sign in to continue.' },
         });
       } else {
-        await navigate('/groups', { replace: true });
+        await navigate(invite ? '/invite' + invite : '/groups', { replace: true });
       }
     } catch {
       setError('Couldn’t reach the server. Check your connection and try again.');
@@ -62,7 +63,10 @@ export default function AuthForm({ registering = false }) {
   return (
     <>
       <h1>{registering ? 'Create your account' : 'Welcome back'}</h1>
-      <p className="subtitle">{registering ? 'Get started with your name and email.' : 'Sign in to manage your shared expenses.'}</p>
+      <p className="subtitle">
+        {invite ? 'Your group invitation will open after sign-in.'
+          : registering ? 'Get started with your name and email.' : 'Sign in to manage your shared expenses.'}
+      </p>
       {!error && state?.notice && <p role="status" className="notice">{state.notice}</p>}
       <form method="post" onSubmit={submit} className="space-y-5" aria-busy={pending}>
         {registering && (
@@ -104,7 +108,7 @@ export default function AuthForm({ registering = false }) {
       </form>
       <p className="mt-7 text-center text-[15px] text-[#556965]">
         {registering ? 'Already have an account? ' : 'New here? '}
-        <Link className="font-semibold text-[#126553] underline underline-offset-4" to={registering ? '/login' : '/register'}>
+        <Link className="font-semibold text-[#126553] underline underline-offset-4" to={(registering ? '/login' : '/register') + invite}>
           {registering ? 'Sign in' : 'Create an account'}
         </Link>
       </p>

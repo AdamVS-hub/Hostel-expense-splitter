@@ -4,6 +4,7 @@ import AccountLayout from './AccountLayout.jsx';
 import AuthForm from './AuthForm.jsx';
 import Account, { loadAccount, ConnectionError, SignedInLayout } from './Account.jsx';
 import { CreateGroup, GroupDetails, MyGroups, loadGroups } from './Groups.jsx';
+import { InvitePage } from './Invites.jsx';
 import Home from './Home.jsx';
 import './styles.css';
 
@@ -26,6 +27,7 @@ const router = createBrowserRouter([
     children: [
       { path: '/login', element: <AuthForm key="login" /> },
       { path: '/register', element: <AuthForm key="register" registering /> },
+      { path: '/invite', element: <InvitePage /> },
     ],
   },
   { path: '/health', element: <Home /> },

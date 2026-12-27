@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { requireAuth } from '../auth/session.js';
 import { createGroup, getGroup, listGroups } from '../controllers/groupController.js';
+import { createInvite, requireInvite, previewInvite, joinGroup } from '../controllers/inviteController.js';
 
 const router = Router();
 
@@ -12,5 +13,8 @@ router.use((req, res, next) => {
 router.get('/', listGroups);
 router.post('/', createGroup);
 router.get('/:groupId', getGroup);
+router.post('/:groupId/invites', createInvite);
+router.post('/invites/preview', requireInvite, previewInvite);
+router.post('/invites/join', requireInvite, joinGroup);
 
 export default router;

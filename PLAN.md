@@ -20,8 +20,8 @@ Each checkbox is one approval step. Follow `AGENTS.md` and mark a step complete 
 - [x] **5. Register.** Save a name, unique email and bcrypt password hash. Test valid registration and duplicate emails. Verify the response contains no password or hash.
 - [x] **6. Sign in.** Check the password, issue an expiring JWT in an HTTP-only cookie and protect a current-user endpoint. Test valid login, wrong password, missing or expired token and logout.
 - [x] **7. Build account screens.** Add registration, login, logout and protected routes. Verify that refreshing keeps a valid session and that an expired session returns to login.
-- [ ] **8. Create and list groups.** Add group creation and My Groups. Verify that the creator becomes a member and an outsider cannot read the group.
-- [ ] **9. Invite roommates.** Let the creator copy a link that expires after 24 hours. Require sign-in to join and preserve the invite through login. Test valid, invalid, expired and repeat joins. A repeat join must not duplicate membership.
+- [x] **8. Create and list groups.** Add group creation and My Groups. Verify that the creator becomes a member and an outsider cannot read the group.
+- [x] **9. Invite roommates.** Let the creator copy a link that expires after 24 hours. Require sign-in to join and preserve the invite through login. Test valid, invalid, expired and repeat joins. A repeat join must not duplicate membership.
 
 ## Expenses and balances
 
